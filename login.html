@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Login Page</title>
+  <style> 
+    /*  Page Body Style */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh; /* Full viewport height */
+      display: flex;
+      justify-content: center; /* Center horizontally */
+      align-items: center;     /* Center vertically */
+      /* Background gradient */
+      background: linear-gradient(to bottom, #020c66, #0b0380bd);
+    }
+
+    /* Login Box */
+    .login-box {
+      width: 320px;
+      background: white; /* White card */
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.3); /* Shadow effect */
+    }
+
+    /* Profile Icon */
+    .login-box img {
+      width: 70px;
+      margin-bottom: 20px;
+    }
+
+    /* Input Fields (Username + Password) */
+    .input-box {
+      margin: 15px 0;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #022e63b0;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    /* Forgot Password & Options */
+    .options {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+
+    .options a {
+      text-decoration: none;
+      color: #02397c96;
+    }
+
+    .options a:hover {
+      text-decoration: underline;
+    }
+
+    /*  Login Button */
+    .login-btn {
+      width: 100%;
+      background: #0b6603;  /* Green button */
+      color: rgb(250, 245, 245);
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .login-btn:hover {
+      background: #027912; /* Darker green on hover */
+    }
+
+    /* Signup Section */
+    .signup {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .signup a {
+      color: #02397c96;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .signup a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <form action="/login" method="post">
+  <!-- Login form -->
+    <div class="login-box">
+
+      <!-- Profile Icon -->
+      <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="user">
+
+      <!-- Username Field with Validation -->
+      <div class="input-box">
+        <input type="text" name="username" placeholder="Username" required
+               minlength="4" 
+               pattern="[A-Za-z0-9]{4,}" 
+               title="Username must be at least 4 characters and only letters or numbers">
+      </div>
+
+      <!-- Password Field with Validation -->
+      <div class="input-box">
+        <input type="password" name="password" placeholder="Password" required
+               minlength="6" 
+               title="Password must be at least 6 characters long">
+      </div>
+      <!-- Forgot links -->
+  <div class="options">
+    <a href="/forgetpassword">Forgot Password?</a> |
+    <a href="/forgetusername">Forgot Username?</a>
+  </div>
+<!--       
+      Forgot Password Link
+      <div class="forgot-password">
+        <a href="/forgetpassword">Forgot Password?</a>
+      </div> -->
+
+      <!-- Login Button -->
+      <button class="login-btn" type="submit">Login</button>
+
+      <!-- Signup Link -->
+      <div class="signup">
+        <p>Not a member? <a href="/register">Create account</a></p>
+      </div>
+
+    </div>
+  </form>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Profile</title>
+
+  <style>
+    /* Page Layout */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;               /* Light background */
+      display: flex;
+      justify-content: center;           /* Center horizontally */
+      align-items: center;               /* Center vertically */
+      height: 100vh;                     /* Full screen height */
+    }
+
+    /*  Profile Card  */
+    .profile-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;               /* Rounded edges */
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1); /* Soft shadow */
+      width: 400px;
+      text-align: center;                /* Center text */
+    }
+
+    /* Profile image */
+    .profile-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;                /* Circle shape */
+      object-fit: cover;
+      border: 3px solid #357eff;         /* Blue border */
+      margin-bottom: 15px;
+    }
+
+    /* Name */
+    .profile-card h2 {
+      font-size: 22px;
+      color: #222;
+      margin-bottom: 5px;
+    }
+
+    /* Subtitle (e.g. role) */
+    .profile-card p {
+      font-size: 14px;
+      color: #555;
+      margin: 5px 0;
+    }
+
+    /*  Extra Info */
+    .info {
+      text-align: left;                  /* Align info to left */
+      margin-top: 20px;
+      font-size: 14px;
+    }
+    .info p {
+      margin: 8px 0;
+    }
+
+    /* Buttons Section  */
+    .btn-group {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;    /* Buttons side by side */
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 48%;                        /* Each button half width */
+    }
+
+    /* Edit button */
+    .edit-btn {
+      background: #357eff;
+      color: white;
+    }
+    .edit-btn:hover {
+      background: #245fd1;               /* Darker blue */
+    }
+
+    /* Logout button */
+    .logout-btn {
+      background: #f44336;
+      color: white;
+    }
+    .logout-btn:hover {
+      background: #c62828;               /* Darker red */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <!-- Profile Image -->
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Admin Photo">
+
+    <!-- Admin Name + Role -->
+    <h2>Admin Name</h2>
+    <p>Administrator</p>
+
+    <!-- Admin Details -->
+    <div class="info">
+      <p><strong>Username:</strong> admin123</p>
+      <p><strong>Email:</strong> admin@example.com</p>
+      <p><strong>Role:</strong> Super Admin</p>
+      <p><strong>Last Login:</strong> 05-Sep-2025, 10:30 AM</p>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+      <button class="btn edit-btn">Edit Profile</button>
+      <button class="btn logout-btn">Logout</button>
+    </div>
+  </div>
+
+</body>
+</html>

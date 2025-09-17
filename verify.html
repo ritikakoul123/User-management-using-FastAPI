@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+    h2 { margin-bottom: 20px; color: #333; }
+    .code-inputs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .code-inputs input {
+      width: 45px;
+      height: 50px;
+      text-align: center;
+      font-size: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #1557b0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Enter OTP</h2>
+    <div class="code-inputs">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+    </div>
+    <button id="verifyBtn">Verify OTP</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    document.getElementById("verifyBtn").addEventListener("click", async () => {
+      const inputs = document.querySelectorAll(".code-inputs input");
+      let code = "";
+      inputs.forEach(input => code += input.value);
+
+      const email = localStorage.getItem("user_email"); // get stored email
+      if (!email) {
+        alert("Email missing. Please request OTP again.");
+        window.location.href = "/forgetpassword";
+        return;
+      }
+
+      const response = await fetch("http://127.0.0.1:8000/verify-otp/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ email: email, code: code })
+      });
+
+      const result = await response.json();
+      document.getElementById("msg").innerText = result.message;
+
+      if (result.status === "success") {
+        window.location.href = "/reset"; // move to reset password page
+      }
+    });
+  </script>
+</body>
+</html>

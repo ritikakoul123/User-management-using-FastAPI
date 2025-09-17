@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add User</title>
+
+  <style>
+    /* Page Layout */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Form Container */
+    .form-container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+
+    /* Heading style */
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Input fields */
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    /* Submit button */
+    .btn {
+      width: 100%;
+      padding: 10px;
+      margin-top: 12px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: rgb(2, 128, 2);
+    }
+
+    /* Back link */
+    .back-link {
+      display: block;
+      margin-top: 15px;
+      text-align: center;
+      text-decoration: none;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Main form container -->
+  <div class="form-container">
+    <h2>Add User</h2>
+
+    <!-- Form to add new user -->
+    <form action="/adduser" method="post">
+      <!-- Username input -->
+      <input type="text" name="username" placeholder="User Name" required />
+
+      <!-- Gender input -->
+      <input type="text" name="gender" placeholder="Gender" required />
+
+      <!-- City input -->
+      <input type="text" name="city" placeholder="City" required />
+
+      <!-- Email input -->
+      <input type="email" name="email" placeholder="Email" required />
+
+      <input type="password" name="password" placeholder="password" required><br><br>
+
+      <!-- Submit button -->
+      <button type="submit" class="btn">Add User</button>
+
+    
+    </form>
+
+    <!-- Link back to home page -->
+    <a href="/home" class="back-link">Back to Home</a>
+  </div>
+</body>
+</html>

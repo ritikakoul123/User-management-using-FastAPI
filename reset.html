@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Password</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .reset-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 8px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+      border: 1px solid #d3d3d3;
+    }
+    .reset-box h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #222;
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #222;
+    }
+    .input-box {
+      margin-bottom: 15px;
+    }
+    .input-box input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+    }
+    .reset-btn {
+      width: 100%;
+      padding: 12px;
+      background: #357eff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .reset-btn:hover {
+      background: #1a5edb;
+    }
+    #msg {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="reset-box">
+    <h2>Reset Password</h2>
+    <form id="resetForm">
+      <div class="input-box">
+        <label for="password">New Password</label>
+        <input type="password" id="password" name="new_password" placeholder="Enter new password" required>
+      </div>
+      <div class="input-box">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" name="confirm_password" placeholder="Confirm new password" required>
+      </div>
+      <button class="reset-btn" type="submit">Update Password</button>
+    </form>
+    <p id="msg"></p>
+  </div>
+<script>
+  document.getElementById("resetForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirm").value;
+    const email = localStorage.getItem("user_email"); // stored earlier
+
+    if (!email) {
+      alert("Session expired. Please request OTP again.");
+      window.location.href = "/forgetpassword";
+      return;
+    }
+
+    if (password !== confirm) {
+      document.getElementById("msg").innerText = "Passwords do not match!";
+      return;
+    }
+
+    const response = await fetch("http://127.0.0.1:8000/reset-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        email: email,
+        new_password: password,
+        confirm_password: confirm
+      })
+    });
+
+    const result = await response.json();
+    document.getElementById("msg").innerText = result.message;
+
+    if (result.status === "success") {
+      localStorage.removeItem("user_email"); // clear session
+      setTimeout(() => {
+        window.location.href = "/"; // redirect to login
+      }, 2000);
+    }
+  });
+</script>
+
+</body>
+</html>
